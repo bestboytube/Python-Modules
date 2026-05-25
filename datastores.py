@@ -9,8 +9,8 @@ loc=lloc
 
 if not os.path.exists(gloc):
 	os.system("mkdir "+gloc)
-if not os.path.exists(loc):
-	os.system("mkdir "+loc)
+if not os.path.exists(lloc):
+	os.system("mkdir "+lloc)
 
 def g():
 	global loc
@@ -43,23 +43,23 @@ def exists(key):
 	else:
 		return False,None
 
-def create(key,t="n"):
+def create(key,t=None):
 	if t in "isfnldt":
 		if not exists(key):
 			with open(f"{loc}\\{key}.txt","w",encoding="utf-8") as tf:
-				if t == "i":
+				if t == int:
 					tf.write("<i>0")
-				elif t == "s":
+				elif t == str:
 					tf.write("<s>")
-				elif t == "f":
+				elif t == float:
 					tf.write("<f>0.0")
-				elif t == "n":
+				elif t == None:
 					tf.write("<n>")
-				elif t == "l":
+				elif t == list:
 					tf.write("<l>[]")
-				elif t == "d":
+				elif t == dict:
 					tf.write("<d>{}")
-				elif t == "t":
+				elif t == tuple:
 					tf.write("<t>()")
 
 def write(key,content):
@@ -80,8 +80,23 @@ def write(key,content):
 	with open(f"{loc}\\{key}.txt","w",encoding="utf-8") as tf:
 		tf.write(c)
 
-def read(key):
-	create(key)
+def read(key,t=None):
+	if not exists(key):
+		with open(f"{loc}\\{key}.txt","w",encoding="utf-8") as tf:
+			if t == int:
+				tf.write("<i>0")
+			elif t == str:
+				tf.write("<s>")
+			elif t == float:
+				tf.write("<f>0.0")
+			elif t == None:
+				tf.write("<n>")
+			elif t == list:
+				tf.write("<l>[]")
+			elif t == dict:
+				tf.write("<d>{}")
+			elif t == tuple:
+				tf.write("<t>()")
 	with open(f"{loc}\\{key}.txt","r",encoding="utf-8") as tf:
 		content = tf.read()
 		code = content[:3]
