@@ -44,23 +44,22 @@ def exists(key):
 		return False,None
 
 def create(key,t=None):
-	if t in "isfnldt":
-		if not exists(key):
-			with open(f"{loc}\\{key}.txt","w",encoding="utf-8") as tf:
-				if t == int:
-					tf.write("<i>0")
-				elif t == str:
-					tf.write("<s>")
-				elif t == float:
-					tf.write("<f>0.0")
-				elif t == None:
-					tf.write("<n>")
-				elif t == list:
-					tf.write("<l>[]")
-				elif t == dict:
-					tf.write("<d>{}")
-				elif t == tuple:
-					tf.write("<t>()")
+	if not exists(key):
+		with open(f"{loc}\\{key}.txt","w",encoding="utf-8") as tf:
+			if t == int:
+				tf.write("<i>0")
+			elif t == str:
+				tf.write("<s>")
+			elif t == float:
+				tf.write("<f>0.0")
+			elif t == None:
+				tf.write("<n>")
+			elif t == list:
+				tf.write("<l>[]")
+			elif t == dict:
+				tf.write("<d>{}")
+			elif t == tuple:
+				tf.write("<t>()")
 
 def write(key,content):
 	if type(content) is int:
