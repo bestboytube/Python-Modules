@@ -40,6 +40,8 @@ def exists(key):
 				return True,dict
 			elif t == "<t>":
 				return True,tuple
+			else:
+				return False,None
 	else:
 		return False,None
 
