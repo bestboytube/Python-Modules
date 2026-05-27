@@ -44,7 +44,7 @@ def exists(key):
 		return False,None
 
 def create(key,t=None):
-	if not exists(key):
+	if not exists(key)[0]:
 		with open(f"{loc}\\{key}.txt","w",encoding="utf-8") as tf:
 			if t == int:
 				tf.write("<i>0")
@@ -80,7 +80,7 @@ def write(key,content):
 		tf.write(c)
 
 def read(key,t=None):
-	if not exists(key):
+	if not exists(key)[0]:
 		with open(f"{loc}\\{key}.txt","w",encoding="utf-8") as tf:
 			if t == int:
 				tf.write("<i>0")
